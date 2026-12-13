@@ -84,6 +84,17 @@ h1 { font-size: clamp(78px, 8.5vw, 130px); letter-spacing: -.067em; line-height:
 .affiliations summary { width: fit-content; font-weight: 600; color: var(--green); cursor: pointer }
 .affiliations ol { margin: 9px 0 0; padding-left: 1.3em }
 .affiliations li + li { margin-top: 3px }
+.review-metrics {
+  display: flex;
+  align-items: center;
+  margin-top: 17px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.review-metrics div { display: flex; align-items: baseline; gap: 10px; white-space: nowrap }
+.review-metrics div + div { border-left: 1px solid var(--line); margin-left: 17px; padding-left: 17px }
+.review-metrics dd { color: var(--green); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; word-spacing: 5px }
 .actions { gap: 13px; margin-top: 26px; flex-wrap: wrap }
 .button { justify-content: center; gap: 11px; padding: 13px 23px; font-size: 15px; font-weight: 650; border-radius: 100px; border: 1px solid var(--line); transition: background .18s }
 .primary { background: var(--ink); color: white; border-color: var(--ink) }
@@ -234,12 +245,12 @@ h3 { font-size: clamp(19px,1.55vw,24px); font-weight: 650; line-height: 1.28; le
 #condition { font-size: 15px; color: var(--muted); font-weight: 500; letter-spacing: 0 }
 .graph dl { display: grid; gap: 10px }
 .graph dl div { display: grid; grid-template-columns: 39% 1fr; gap: 12px; align-items: center; min-height: 30px }
-dt { font-size: 14px; font-weight: 550; line-height: 1.25 }
-dd { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 8px; font-size: 15px; font-variant-numeric: tabular-nums }
-dd span { background: #d7e3d9; height: 10px; border-radius: 3px; overflow: hidden }
-dd span::before { content: ""; width: var(--value); display: block; height: 100%; background: #84a295; transition: width .33s ease }
-dl div:first-child dd span::before { background: var(--green) }
-dd strong { text-align: right; line-height: 1.16 }
+.graph dt { font-size: 14px; font-weight: 550; line-height: 1.25 }
+.graph dd { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 8px; font-size: 15px; font-variant-numeric: tabular-nums }
+.graph dd span { background: #d7e3d9; height: 10px; border-radius: 3px; overflow: hidden }
+.graph dd span::before { content: ""; width: var(--value); display: block; height: 100%; background: #84a295; transition: width .33s ease }
+.graph dl div:first-child dd span::before { background: var(--green) }
+.graph dd strong { text-align: right; line-height: 1.16 }
 .cite-heading { gap: 24px; flex-wrap: wrap; margin-bottom: 30px }
 .cite-heading div { gap: 22px; font-size: 15px; font-weight: 600 }
 #copy { border-radius: 26px; padding: 10px 20px }
@@ -292,6 +303,10 @@ footer .wrap { padding-block: 29px }
   .menu { gap: clamp(9px,3vw,16px); font-size: 13px }
   .credits { gap: 3px 13px; font-size: 12px }
   .authors { font-size: 15px; margin-top: 23px }
+  .review-metrics { font-size: 13px }
+  .review-metrics div { gap: 7px }
+  .review-metrics div + div { margin-left: 10px; padding-left: 10px }
+  .review-metrics dd { font-size: 15px; word-spacing: 3px }
   .actions { margin-top: 27px; gap: 7px }
   .actions .braces { display: none }
   .button { font-size: 14px; padding: 12px; gap: 7px }
