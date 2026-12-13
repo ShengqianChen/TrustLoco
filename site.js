@@ -5,7 +5,7 @@ const captions = {
   partial: 'Foliage obstructs part of the depth camera. The robot clears a 0.90 m gap using the remaining terrain cues. It succeeded in 17 of 20 trials at this width.',
   platform: 'With the camera fully covered, the Go2-W climbs a 0.80 m platform. It succeeded in 19 of 20 trials at this height.',
   stairs: 'All 25 patches turn red when the camera is covered. The robot uses joint and body feedback to climb the stairs.',
-  outdoor: 'An operator set speed and direction on a 500 m loop. The robot completed all five runs without other intervention. These excerpts show one 12-minute run at the speeds marked on screen.'
+  outdoor: 'The Go2-W covered approximately 500 m in 12 minutes. The same policy handled tall grass, wet soil, stairs and a 0.65 m rock without retraining or manual controller switching. An operator provided speed and steering commands.'
 };
 
 function playTrial(key) {

@@ -23,13 +23,13 @@
   <meta name="citation_author" content="Zhonghong Ye">
   <meta name="citation_author" content="Yuanheng Zhu">
   <meta name="citation_author" content="Dongbin Zhao">
-  <meta name="citation_author" content="GuoXiong Wu">
+  <meta name="citation_author" content="Guoxiong Wu">
   <meta name="citation_author" content="Chenfei Wang">
   <meta name="citation_author" content="Yifei Zhan">
   <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="site.js?v=3" defer></script>
   <script src="framework.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -49,14 +49,24 @@
         <h1 id="project">TrustLoco</h1>
         <p class="paper-title">Robust Quadrupedal Parkour via <span>Trust-Aware</span> <span>Vision-Proprioception</span> Fusion</p>
         <p class="authors">
-          <span>Shengqian Chen<sup>*†</sup>,</span> <span>Zijie Zhao<sup>*</sup>,</span> <span>Jifan Liu<sup>*</sup>,</span>
-          <span>Xiaoxu Wang,</span> <span>En Wang,</span> <span>Zhonghong Ye,</span>
-          <span>Yuanheng Zhu,</span> <span>Dongbin Zhao,</span> <span>GuoXiong Wu,</span>
-          <span>Chenfei Wang,</span> <span>Yifei Zhan</span>
+          <span>Shengqian Chen<sup>1,2*†</sup>,</span> <span>Zijie Zhao<sup>2,1*</sup>,</span> <span>Jifan Liu<sup>3*</sup>,</span>
+          <span>Xiaoxu Wang<sup>4</sup>,</span> <span>En Wang<sup>2,1</sup>,</span> <span>Zhonghong Ye<sup>1,2</sup>,</span>
+          <span>Yuanheng Zhu<sup>1,2‡</sup>,</span> <span>Dongbin Zhao<sup>1,2‡</sup>,</span> <span>Guoxiong Wu<sup>3</sup>,</span>
+          <span>Chenfei Wang<sup>3</sup>,</span> <span>Yifei Zhan<sup>3</sup></span>
         </p>
-        <p class="credits"><span>* Equal contribution</span><span>† Project leader</span></p>
+        <p class="credits"><span>* Equal contribution</span><span>† Project leader</span><span>‡ Corresponding authors</span></p>
+        <details class="affiliations">
+          <summary>Author affiliations</summary>
+          <ol>
+            <li>SKL-MAIS, Institute of Automation, Chinese Academy of Sciences</li>
+            <li>School of Artificial Intelligence, University of Chinese Academy of Sciences</li>
+            <li>Li Auto Inc.</li>
+            <li>Beijing University of Posts and Telecommunications</li>
+          </ol>
+        </details>
         <div class="actions">
           <a class="button primary" href="#trials"><i class="triangle" aria-hidden="true"></i>Watch trials</a>
+          <a class="button secondary" href="https://github.com/ShengqianChen/TrustLoco" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="#citation"><span aria-hidden="true" class="braces">{ }</span> BibTeX</a>
         </div>
       </div>
@@ -226,7 +236,7 @@
               <div><dt>Without trust-conditioned fusion</dt><dd><span style="--value:59.4%"></span><strong>59.4%</strong></dd></div>
               <div><dt>Whole-frame switch</dt><dd><span style="--value:29.0%"></span><strong>29.0%</strong></dd></div>
               <div><dt>Extreme Parkour</dt><dd><span style="--value:3.3%"></span><strong>3.3%</strong></dd></div>
-              <div><dt>RENet</dt><dd><span style="--value:23.8%"></span><strong>23.8%</strong></dd></div>
+              <div><dt>RENet</dt><dd><span style="--value:33.8%"></span><strong>33.8%</strong></dd></div>
               <div><dt>KiVi</dt><dd><span style="--value:49.6%"></span><strong>49.6%</strong></dd></div>
               <div><dt>REAL</dt><dd><span style="--value:41.1%"></span><strong>41.1%</strong></dd></div>
               </dl>
@@ -245,10 +255,10 @@
                 <tr data-condition="Sky-3"><th scope="row">Sky L3</th><td data-mxd="99.7" data-success="96.9">96.9</td><td data-mxd="98.4" data-success="82.5">82.5</td><td data-mxd="90.5" data-success="71.9">71.9</td><td data-mxd="61.3" data-success="40.5">40.5</td><td data-mxd="69.2" data-success="39.4">39.4</td><td data-mxd="90.1" data-success="75.7">75.7</td><td data-mxd="94.5" data-success="79.8">79.8</td><td data-mxd="92.5" data-success="67.6">67.6</td></tr>
                 <tr data-condition="Gaussian-1"><th scope="row">Gaussian L1</th><td data-mxd="99.1" data-success="94.0">94.0</td><td data-mxd="99.1" data-success="78.7">78.7</td><td data-mxd="97.3" data-success="83.6">83.6</td><td data-mxd="96.5" data-success="67.8">67.8</td><td data-mxd="71.1" data-success="41.0">41.0</td><td data-mxd="91.7" data-success="78.3">78.3</td><td data-mxd="96.0" data-success="84.0">84.0</td><td data-mxd="91.8" data-success="64.8">64.8</td></tr>
                 <tr data-condition="Gaussian-2"><th scope="row">Gaussian L2</th><td data-mxd="98.3" data-success="92.0">92.0</td><td data-mxd="98.0" data-success="72.9">72.9</td><td data-mxd="95.9" data-success="66.6">66.6</td><td data-mxd="60.7" data-success="30.2">30.2</td><td data-mxd="63.2" data-success="26.5">26.5</td><td data-mxd="92.6" data-success="80.5">80.5</td><td data-mxd="95.4" data-success="82.7">82.7</td><td data-mxd="91.4" data-success="63.9">63.9</td></tr>
-                <tr data-condition="Gaussian-3"><th scope="row">Gaussian L3</th><td data-mxd="93.8" data-success="77.6">77.6</td><td data-mxd="89.3" data-success="60.4">60.4</td><td data-mxd="93.4" data-success="63.5">63.5</td><td data-mxd="56.8" data-success="28.4">28.4</td><td data-mxd="50.6" data-success="0.2">0.2</td><td data-mxd="91.7" data-success="78.5">78.5</td><td data-mxd="92.3" data-success="54.7">54.7</td><td data-mxd="91.6" data-success="62.6">62.6</td></tr>
+                <tr data-condition="Gaussian-3"><th scope="row">Gaussian L3</th><td data-mxd="93.8" data-success="77.6">77.6</td><td data-mxd="89.3" data-success="60.4">60.4</td><td data-mxd="93.4" data-success="63.5">63.5</td><td data-mxd="56.8" data-success="28.4">28.4</td><td data-mxd="50.6" data-success="0.2">0.2</td><td data-mxd="91.7" data-success="68.5">68.5</td><td data-mxd="92.3" data-success="54.7">54.7</td><td data-mxd="91.6" data-success="62.6">62.6</td></tr>
                 <tr data-condition="Combined-1"><th scope="row">Combined L1</th><td data-mxd="98.6" data-success="87.9">87.9</td><td data-mxd="97.7" data-success="73.1">73.1</td><td data-mxd="93.8" data-success="82.3">82.3</td><td data-mxd="58.5" data-success="33.7">33.7</td><td data-mxd="59.4" data-success="20.9">20.9</td><td data-mxd="89.1" data-success="71.2">71.2</td><td data-mxd="94.0" data-success="81.9">81.9</td><td data-mxd="91.9" data-success="62.2">62.2</td></tr>
                 <tr data-condition="Combined-2"><th scope="row">Combined L2</th><td data-mxd="90.6" data-success="72.7">72.7</td><td data-mxd="90.3" data-success="52.9">52.9</td><td data-mxd="87.6" data-success="72.1">72.1</td><td data-mxd="58.2" data-success="34.3">34.3</td><td data-mxd="55.4" data-success="10.6">10.6</td><td data-mxd="84.5" data-success="54.2">54.2</td><td data-mxd="89.6" data-success="53.5">53.5</td><td data-mxd="80.0" data-success="44.0">44.0</td></tr>
-                <tr data-condition="Combined-3"><th scope="row">Combined L3</th><td data-mxd="74.9" data-success="66.5">66.5</td><td data-mxd="74.1" data-success="43.8">43.8</td><td data-mxd="74.6" data-success="59.4">59.4</td><td data-mxd="57.6" data-success="29.0">29.0</td><td data-mxd="50.8" data-success="3.3">3.3</td><td data-mxd="61.2" data-success="23.8">23.8</td><td data-mxd="86.8" data-success="49.6">49.6</td><td data-mxd="76.7" data-success="41.1">41.1</td></tr>
+                <tr data-condition="Combined-3"><th scope="row">Combined L3</th><td data-mxd="74.9" data-success="66.5">66.5</td><td data-mxd="74.1" data-success="43.8">43.8</td><td data-mxd="74.6" data-success="59.4">59.4</td><td data-mxd="57.6" data-success="29.0">29.0</td><td data-mxd="50.8" data-success="3.3">3.3</td><td data-mxd="61.2" data-success="33.8">33.8</td><td data-mxd="66.8" data-success="49.6">49.6</td><td data-mxd="66.7" data-success="41.1">41.1</td></tr>
               </tbody>
             </table>
           </div>
@@ -298,7 +308,7 @@
       <div class="cite-heading"><h2>Cite TrustLoco</h2><div><button type="button" id="copy">Copy BibTeX</button><a href="trustloco.bib" download>Download .bib</a></div></div>
       <pre><code id="bib">@inproceedings{chen2027trustloco,
   title     = {{TrustLoco}: Robust Quadrupedal Parkour via Trust-Aware Vision-Proprioception Fusion},
-  author    = {Chen, Shengqian and Zhao, Zijie and Liu, Jifan and Wang, Xiaoxu and Wang, En and Ye, Zhonghong and Zhu, Yuanheng and Zhao, Dongbin and Wu, GuoXiong and Wang, Chenfei and Zhan, Yifei},
+  author    = {Chen, Shengqian and Zhao, Zijie and Liu, Jifan and Wang, Xiaoxu and Wang, En and Ye, Zhonghong and Zhu, Yuanheng and Zhao, Dongbin and Wu, Guoxiong and Wang, Chenfei and Zhan, Yifei},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027},
   url       = {https://shengqianchen.github.io/TrustLoco/}

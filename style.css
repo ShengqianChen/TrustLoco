@@ -79,8 +79,12 @@ h1 { font-size: clamp(78px, 8.5vw, 130px); letter-spacing: -.067em; line-height:
 .authors { font-size: clamp(15px, 1.19vw, 18px); line-height: 1.68; margin-top: 28px; color: #293e35 }
 .authors span, .paper-title span { white-space: nowrap }
 .authors sup { color: var(--green); font-weight: 650; font-size: .75em; line-height: 0 }
-.credits { margin-top: 10px; color: var(--muted); font-size: 13px; gap: 21px }
-.actions { gap: 13px; margin-top: 31px }
+.credits { margin-top: 10px; color: var(--muted); font-size: 13px; gap: 4px 16px; flex-wrap: wrap }
+.affiliations { margin-top: 12px; font-size: 14px; color: var(--muted) }
+.affiliations summary { width: fit-content; font-weight: 600; color: var(--green); cursor: pointer }
+.affiliations ol { margin: 9px 0 0; padding-left: 1.3em }
+.affiliations li + li { margin-top: 3px }
+.actions { gap: 13px; margin-top: 26px; flex-wrap: wrap }
 .button { justify-content: center; gap: 11px; padding: 13px 23px; font-size: 15px; font-weight: 650; border-radius: 100px; border: 1px solid var(--line); transition: background .18s }
 .primary { background: var(--ink); color: white; border-color: var(--ink) }
 .primary:hover { background: var(--green) }
@@ -286,10 +290,11 @@ footer .wrap { padding-block: 29px }
   .brand { font-size: 18px; gap: 7px }
   .mark { transform: scale(.72); transform-origin: left 50%; margin-right: 12px }
   .menu { gap: clamp(9px,3vw,16px); font-size: 13px }
-  .credits { gap: 16px; font-size: 12px }
+  .credits { gap: 3px 13px; font-size: 12px }
   .authors { font-size: 15px; margin-top: 23px }
-  .actions { margin-top: 27px; gap: 10px }
-  .button { font-size: 14px; padding: 12px 19px }
+  .actions { margin-top: 27px; gap: 7px }
+  .actions .braces { display: none }
+  .button { font-size: 14px; padding: 12px; gap: 7px }
   .film-label { bottom: 15px; left: 16px; font-size: 14px }
   .playicon { width: 36px; height: 36px }
   .section-head p { font-size: 17px }
@@ -309,7 +314,7 @@ footer .wrap { padding-block: 29px }
   .mark { display: none }
   .menu { font-size: 12px }
   .brand { font-size: 17px }
-  .button { padding: 11px 15px }
+  .button { padding: 11px 9px; font-size: 13px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
