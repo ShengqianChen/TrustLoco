@@ -63,6 +63,7 @@ nav { height: 75px }
 .menu { gap: clamp(23px, 3.4vw, 54px); font-size: 15px; font-weight: 550 }
 .menu a { padding-block: 10px; border-bottom: 2px solid transparent }
 .menu a:hover, .menu a[aria-current] { color: var(--green); border-color: currentColor }
+.menu .code-link { color: var(--green); font-weight: 750; white-space: nowrap }
 .hero {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
@@ -84,22 +85,13 @@ h1 { font-size: clamp(78px, 8.5vw, 130px); letter-spacing: -.067em; line-height:
 .affiliations summary { width: fit-content; font-weight: 600; color: var(--green); cursor: pointer }
 .affiliations ol { margin: 9px 0 0; padding-left: 1.3em }
 .affiliations li + li { margin-top: 3px }
-.review-metrics {
-  display: flex;
-  align-items: center;
-  margin-top: 17px;
-  font-size: 14px;
-  font-weight: 550;
-  color: var(--muted);
-}
-.review-metrics div { display: flex; align-items: baseline; gap: 10px; white-space: nowrap }
-.review-metrics div + div { border-left: 1px solid var(--line); margin-left: 17px; padding-left: 17px }
-.review-metrics dd { color: var(--green); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; word-spacing: 5px }
 .actions { gap: 13px; margin-top: 26px; flex-wrap: wrap }
 .button { justify-content: center; gap: 11px; padding: 13px 23px; font-size: 15px; font-weight: 650; border-radius: 100px; border: 1px solid var(--line); transition: background .18s }
 .primary { background: var(--ink); color: white; border-color: var(--ink) }
 .primary:hover { background: var(--green) }
 .secondary:hover { background: var(--soft) }
+.training-link { color: var(--green); background: var(--soft); border-color: #b4cdba; white-space: nowrap }
+.training-link:hover { background: #dcece1; border-color: var(--green) }
 .triangle { display: inline-block; width: 0; height: 0; border-block: 6px solid transparent; border-left: 10px solid currentColor }
 .braces { font: 600 16px/1 monospace; letter-spacing: -.14em; margin-right: 3px }
 .hero-film { display: block; border-radius: 18px; overflow: hidden; position: relative; align-self: stretch; min-height: 445px; background: #d9e4d2 }
@@ -260,6 +252,11 @@ pre { padding: clamp(17px,2.6vw,34px); border: 1px solid var(--line); border-rad
 #copy-status:not(:empty) { margin-top: 14px; color: var(--green) }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px }
 footer .wrap { padding-block: 29px }
+@media (min-width: 821px) and (max-width: 1239px) {
+  .actions { gap: 9px }
+  .actions .button { padding: 12px 14px; font-size: 14px; gap: 7px }
+  .actions .braces { display: none }
+}
 @media (max-width: 1020px) {
   .hero { gap: 28px; grid-template-columns: 1.18fr 1fr }
   .paper-title { font-size: 25px }
@@ -303,10 +300,6 @@ footer .wrap { padding-block: 29px }
   .menu { gap: clamp(9px,3vw,16px); font-size: 13px }
   .credits { gap: 3px 13px; font-size: 12px }
   .authors { font-size: 15px; margin-top: 23px }
-  .review-metrics { font-size: 13px }
-  .review-metrics div { gap: 7px }
-  .review-metrics div + div { margin-left: 10px; padding-left: 10px }
-  .review-metrics dd { font-size: 15px; word-spacing: 3px }
   .actions { margin-top: 27px; gap: 7px }
   .actions .braces { display: none }
   .button { font-size: 14px; padding: 12px; gap: 7px }
@@ -325,11 +318,21 @@ footer .wrap { padding-block: 29px }
   pre { font-size: 12px }
   h2 { font-size: 43px }
 }
-@media (max-width: 375px) {
+@media (max-width: 420px) {
   .mark { display: none }
+}
+@media (max-width: 389px) {
   .menu { font-size: 12px }
   .brand { font-size: 17px }
   .button { padding: 11px 9px; font-size: 13px }
+}
+@media (max-width: 355px) {
+  nav.wrap { width: calc(100% - 24px) }
+  .brand { font-size: 16px }
+  .menu { gap: 6px }
+  .menu .code-link { min-width: 42px; text-align: right }
+  .actions { gap: 5px }
+  .training-link span[aria-hidden], .actions .triangle { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

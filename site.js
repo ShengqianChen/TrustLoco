@@ -2,10 +2,10 @@ const player = document.getElementById('player');
 const playlist = document.querySelector('.playlist');
 const captions = {
   clean: document.getElementById('demo-caption').textContent,
-  partial: 'Foliage obstructs part of the depth camera. The robot clears a 0.90 m gap using the remaining terrain cues. It succeeded in 17 of 20 trials at this width.',
-  platform: 'With the camera fully covered, the Go2-W climbs a 0.80 m platform. It succeeded in 19 of 20 trials at this height.',
-  stairs: 'All 25 patches turn red when the camera is covered. The robot uses joint and body feedback to climb the stairs.',
-  outdoor: 'The Go2-W covered approximately 500 m in 12 minutes. The same policy handled tall grass, wet soil, stairs and a 0.65 m rock without retraining or manual controller switching. An operator provided speed and steering commands.'
+  partial: 'Foliage obstructs part of the camera view. At 0.90 m, TrustLoco achieved 85% gap success under local degradation across 20 trials (Figure 4).',
+  platform: 'A box fully encloses the depth camera. At 0.80 m, TrustLoco achieved 95% platform success under global degradation across 20 trials (Figure 4).',
+  stairs: 'With the camera covered, VTE rejects all depth patches. TCF then attends only to proprioceptive features as the Go2-W climbs the stairs (Figure 5).',
+  outdoor: 'The Go2-W covered approximately 500 m in 12 minutes without retraining or manual controller switching. The route included tall grass, wet soil, rubberized pavement, stairs and a 0.65 m rock under changing light (Figure 6).'
 };
 
 function playTrial(key) {

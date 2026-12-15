@@ -28,9 +28,9 @@
   <meta name="citation_author" content="Yifei Zhan">
   <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="site.js?v=3" defer></script>
-  <script src="framework.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="site.js?v=4" defer></script>
+  <script src="framework.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +39,7 @@
       <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TrustLoco</a>
       <div class="menu">
         <a href="#trials">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a>
+        <a class="code-link" href="https://github.com/ShengqianChen/TrustLoco" target="_blank" rel="noopener" aria-label="Code on GitHub">Code<span aria-hidden="true"> ↗</span></a>
       </div>
     </nav>
   </header>
@@ -64,17 +65,13 @@
             <li>Beijing University of Posts and Telecommunications</li>
           </ol>
         </details>
-        <dl id="reviews" class="review-metrics" aria-label="AAAI 2027 peer reviews in matching reviewer order">
-          <div><dt>Review scores</dt><dd>6 7 8</dd></div>
-          <div><dt>Confidence</dt><dd>4 5 4</dd></div>
-        </dl>
         <div class="actions">
           <a class="button primary" href="#trials"><i class="triangle" aria-hidden="true"></i>Watch trials</a>
-          <a class="button secondary" href="https://github.com/ShengqianChen/TrustLoco" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          <a class="button secondary training-link" href="https://github.com/ShengqianChen/TrustLoco#quick-start" target="_blank" rel="noopener" aria-label="Training code and quick start on GitHub"><span>Training code</span><span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="#citation"><span aria-hidden="true" class="braces">{ }</span> BibTeX</a>
         </div>
       </div>
-      <a class="hero-film" href="#trials" id="field-link" aria-label="Play the outdoor trial on the 500 metre route">
+      <a class="hero-film" href="#trials" id="field-link" aria-label="Play excerpts from the approximately 500 m outdoor deployment">
         <img src="media/rock.jpg" alt="The Unitree Go2-W pulls its rear wheels up a rock on the outdoor course." width="928" height="676" fetchpriority="high">
         <span class="film-label"><span class="playicon"><i class="triangle" aria-hidden="true"></i></span>500 m outdoor trial</span>
       </a>
@@ -83,35 +80,35 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Real-world trials</h2>
-          <p>A single policy uses depth to plan ahead. When the camera loses its view, the robot can still climb using feedback from its joints and body.</p>
+          <p>The same policy climbs a 0.80 m platform under clean, locally degraded and globally degraded conditions. It crosses a 0.90 m gap under clean and locally degraded conditions.</p>
         </div>
         <div class="screening">
           <figure class="screen">
             <video id="player" src="media/clean.mp4" poster="media/clean.jpg" controls playsinline muted preload="none" aria-label="Platform climb and gap jump with clear vision" aria-describedby="demo-caption">
               <a href="media/clean.mp4">Watch the clear-view trial</a>
             </video>
-            <figcaption id="demo-caption" aria-live="polite">With a clear view, the Go2-W climbs a platform twice its standing height and jumps a gap twice its body length.</figcaption>
+            <figcaption id="demo-caption" aria-live="polite">With a clear view, the Go2-W climbs a 0.80 m platform, twice its standing height, and crosses a 0.90 m gap, twice its body length.</figcaption>
           </figure>
           <div class="playlist" aria-label="Trial videos" role="group">
             <button type="button" data-video="clean" aria-pressed="true">
               <img src="media/clean.jpg" alt="" width="136" height="77" loading="lazy">
-              <span><strong>Climb and jump</strong><small>Clear view</small></span>
+              <span><strong>Climb and jump</strong><small>Clean</small></span>
             </button>
             <button type="button" data-video="partial" aria-pressed="false">
               <img src="media/partial.jpg" alt="" width="136" height="77" loading="lazy">
-              <span><strong>0.90 m gap</strong><small>Partial occlusion</small></span>
+              <span><strong>0.90 m gap</strong><small>Locally degraded</small></span>
             </button>
             <button type="button" data-video="platform" aria-pressed="false">
               <img src="media/platform.jpg" alt="" width="136" height="77" loading="lazy">
-              <span><strong>0.80 m platform</strong><small>Full occlusion</small></span>
+              <span><strong>0.80 m platform</strong><small>Globally degraded</small></span>
             </button>
             <button type="button" data-video="stairs" aria-pressed="false">
               <img src="media/stairs.jpg" alt="" width="136" height="77" loading="lazy">
-              <span><strong>Stair climbing</strong><small>Full occlusion</small></span>
+              <span><strong>Stair climbing</strong><small>Globally degraded</small></span>
             </button>
             <button type="button" data-video="outdoor" aria-pressed="false">
               <img src="media/outdoor.jpg" alt="" width="136" height="77" loading="lazy">
-              <span><strong>500 m outdoor loop</strong><small>Mixed terrain</small></span>
+              <span><strong>500 m outdoor route</strong><small>Mixed terrain</small></span>
             </button>
           </div>
         </div>
@@ -121,11 +118,11 @@
     <section id="method" class="wrap section">
       <div class="section-head">
         <h2>Which depth cues<br>can a robot trust?</h2>
-        <p>Reflections can erase part of a staircase while leaving other steps visible. TrustLoco checks individual regions of each depth image so the robot can keep using the geometry it can still see.</p>
+        <p>Reflections from tile and glass can corrupt parts of a depth frame on stairs. TrustLoco rejects unreliable regions and uses the remaining depth cues to anticipate the terrain.</p>
       </div>
       <figure class="architecture" id="framework">
         <figcaption>
-          <strong>TrustLoco training and deployment</strong>
+          <strong>Figure 2 · TrustLoco training and deployment</strong>
           <a href="media/framework.png" target="_blank" rel="noopener">View full size <span aria-hidden="true">↗</span></a>
         </figcaption>
         <div class="diagram-shell">
@@ -159,25 +156,25 @@
       </figure>
       <div class="pair">
         <figure>
-          <img src="media/stair-mask.jpg" alt="The robot climbs stairs. Six red patches appear near the bottom of its depth grid." loading="lazy" width="1320" height="746">
-          <figcaption><strong>Partial depth loss</strong>The estimator masks six patches in red and retains the other 19.</figcaption>
+          <img src="media/stair-mask.jpg" alt="Red patches mark rejected depth regions during stair climbing." loading="lazy" width="1320" height="746">
+          <figcaption><strong>Partial depth loss</strong>VTE rejects the regions marked in red and retains the other depth cues.</figcaption>
         </figure>
         <figure>
-          <img src="media/full-mask.jpg" alt="All 25 depth patches appear red as the robot climbs with a covered camera." loading="lazy" width="1320" height="742">
-          <figcaption><strong>Full camera occlusion</strong>The policy relies on proprioception when the estimator rejects all 25 patches.</figcaption>
+          <img src="media/full-mask.jpg" alt="All depth patches appear red as the robot climbs with a covered camera." loading="lazy" width="1320" height="742">
+          <figcaption><strong>Full camera occlusion</strong>When VTE rejects all visual input, the same policy relies on proprioception.</figcaption>
         </figure>
       </div>
       <div class="process">
-        <div><h3>Visual trust estimation</h3><p>For each patch in a 5 × 5 grid, the estimator checks for anomalies against clean examples from the same location. An autoencoder checks the whole frame for widespread failures.</p></div>
-        <div><h3>Trust-conditioned fusion</h3><p>Attention combines the accepted patches with recent joint and body motion. If no patches pass the check, the same controller can keep responding to contact.</p></div>
-        <div><h3>Teacher–student training</h3><p>In simulation, a teacher uses terrain height scans to guide a student. Control shifts gradually to the student as it practices with some or all of its visual input masked.</p></div>
+        <div><h3>Visual trust estimation</h3><p>VTE compares each patch with clean features from the same image position. An autoencoder checks the whole frame using reconstruction and gradient errors.</p></div>
+        <div><h3>Trust-conditioned fusion</h3><p>TCF uses attention to combine trusted depth patches with proprioceptive history. If no patch is trusted, attention uses only proprioceptive features.</p></div>
+        <div><h3>Teacher–student training</h3><p>In SC-TS, the student learns in every simulated environment. The shared actor gradually shifts from teacher features to student features, and the scan encoder is then frozen.</p></div>
       </div>
     </section>
     <section id="results" class="band">
       <div class="wrap">
         <div class="section-head">
           <h2>Experimental results</h2>
-          <p>How much does depth matter? In simulation, masking all depth reduced gap success from 98.9% to 0%. On stairs, the same policy reached 98.0% with all depth masked and 92.4% with a clear view.</p>
+          <p>In simulation, masking all depth patches reduced gap success from 98.9% to 0.0%. The same policy achieved 99.3% success on steps and 98.0% on staircases with all depth patches masked.</p>
         </div>
         <div class="result-links" aria-label="Jump to results">
           <a href="#courses">Obstacle courses</a>
@@ -186,8 +183,8 @@
         </div>
         <section class="study" id="courses" aria-labelledby="courses-name">
           <div class="study-title"><h3 id="courses-name">Progressive obstacle courses</h3><span>Table 1</span></div>
-          <p>Each simulated course contains ten obstacles of increasing difficulty. We evaluated 512 rollouts per terrain at a commanded speed of 1 m/s.</p>
-          <p class="metric-key">MXD measures forward progress as a percentage of course length. Success is the percentage of trials that completed the course.</p>
+          <p>Each course contains ten obstacles of the same type in order of increasing difficulty. The paper reports 512 rollouts per terrain type at a forward command of 1 m/s.</p>
+          <p class="metric-key">MXD is mean X-displacement, the normalized forward distance. Success is the course completion rate. Both are percentages.</p>
           <div class="table-scroll" role="region" tabindex="0" aria-label="Progressive obstacle courses in simulation, MXD and success in percent">
             <table class="courses" aria-label="Progressive obstacle courses in simulation, MXD and success in percent">
               <thead>
@@ -195,20 +192,20 @@
                 <tr><th>MXD</th><th>Success</th><th>MXD</th><th>Success</th><th>MXD</th><th>Success</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">TrustLoco</th><td>99.8 ± 3.1</td><td>98.9</td><td>99.7 ± 1.5</td><td>99.4</td><td>99.5 ± 1.9</td><td>92.4</td></tr>
-                <tr><th scope="row">Oracle</th><td>99.8 ± 1.1</td><td>99.6</td><td>99.9 ± 0.7</td><td>99.8</td><td>99.9 ± 1.4</td><td>99.9</td></tr>
+                <tr><th scope="row">TrustLoco</th><td><strong>99.8 ± 3.1</strong></td><td><u>98.9</u></td><td><u>99.7 ± 1.5</u></td><td><u>99.4</u></td><td><u>99.5 ± 1.9</u></td><td>92.4</td></tr>
+                <tr><th scope="row">Oracle</th><td><strong>99.8 ± 1.1</strong></td><td><strong>99.6</strong></td><td><strong>99.9 ± 0.7</strong></td><td><strong>99.8</strong></td><td><strong>99.9 ± 1.4</strong></td><td><strong>99.9</strong></td></tr>
                 <tr><th scope="row">CTS</th><td>86.3 ± 17.5</td><td>89.8</td><td>99.3 ± 2.3</td><td>94.9</td><td>86.2 ± 12.8</td><td>72.4</td></tr>
-                <tr><th scope="row">Extreme Parkour</th><td>94.0 ± 23.9</td><td>90.5</td><td>90.4 ± 11.6</td><td>94.5</td><td>86.5 ± 10.5</td><td>22.4</td></tr>
-                <tr><th scope="row">TrustLoco (GD)</th><td>12.4 ± 0.0</td><td>0.0</td><td>99.4 ± 7.6</td><td>99.3</td><td>98.4 ± 1.6</td><td>98.0</td></tr>
+                <tr><th scope="row">Extreme Parkour</th><td><u>94.0 ± 23.9</u></td><td>90.5</td><td>90.4 ± 11.6</td><td>94.5</td><td>86.5 ± 10.5</td><td>22.4</td></tr>
+                <tr><th scope="row">TrustLoco (GD)</th><td>12.4 ± 0.0</td><td>0.0</td><td>99.4 ± 7.6</td><td>99.3</td><td>98.4 ± 1.6</td><td><u>98.0</u></td></tr>
                 <tr><th scope="row">DreamWaQ</th><td>12.4 ± 0.0</td><td>0.0</td><td>33.5 ± 13.1</td><td>0.0</td><td>88.1 ± 32.4</td><td>88.1</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">The Oracle uses privileged simulation data. TrustLoco (GD) masks every depth patch. DreamWaQ uses proprioception alone. Both metrics are percentages.</p>
+          <p class="table-note">Oracle uses privileged teacher features. TrustLoco (GD) masks every depth patch. DreamWaQ uses proprioception alone. Bold and underlined values mark the best and second-best results for each metric.</p>
         </section>
         <section class="study" id="corruption" aria-labelledby="corruption-name">
           <div class="study-title"><h3 id="corruption-name">Simulated depth corruption</h3><span>Table 2</span></div>
-          <p>We tested four types of depth corruption at three severity levels. The combined condition adds blur and depth loss along edges to the other three effects.</p>
+          <p>Artifact, Sky and Gaussian are individual depth corruptions. Combined applies all three together with Contour and Blur. Table 2 reports three severity levels for each condition.</p>
           <div class="bench">
             <div class="settings">
               <h4>Depth corruption</h4>
@@ -236,9 +233,9 @@
               <h4><span id="graph-metric">Success rate</span><span id="condition">Combined · L3</span></h4>
               <dl>
               <div><dt>TrustLoco</dt><dd><span style="--value:66.5%"></span><strong>66.5%</strong></dd></div>
-              <div><dt>Without trust estimation</dt><dd><span style="--value:43.8%"></span><strong>43.8%</strong></dd></div>
-              <div><dt>Without trust-conditioned fusion</dt><dd><span style="--value:59.4%"></span><strong>59.4%</strong></dd></div>
-              <div><dt>Whole-frame switch</dt><dd><span style="--value:29.0%"></span><strong>29.0%</strong></dd></div>
+              <div><dt>Without VTE</dt><dd><span style="--value:43.8%"></span><strong>43.8%</strong></dd></div>
+              <div><dt>Without TCF</dt><dd><span style="--value:59.4%"></span><strong>59.4%</strong></dd></div>
+              <div><dt>0/1 Switch</dt><dd><span style="--value:29.0%"></span><strong>29.0%</strong></dd></div>
               <div><dt>Extreme Parkour</dt><dd><span style="--value:3.3%"></span><strong>3.3%</strong></dd></div>
               <div><dt>RENet</dt><dd><span style="--value:33.8%"></span><strong>33.8%</strong></dd></div>
               <div><dt>KiVi</dt><dd><span style="--value:49.6%"></span><strong>49.6%</strong></dd></div>
@@ -249,7 +246,7 @@
           <h4 id="matrix-heading">Success rate across all conditions (%)</h4>
           <div class="table-scroll" role="region" tabindex="0" aria-label="All simulated depth corruptions, values in percent">
             <table class="corruptions" aria-label="All simulated depth corruptions, values in percent">
-              <thead><tr><th scope="col">Condition</th><th>TrustLoco</th><th>w/o VTE</th><th>w/o TCF</th><th>0/1 switch</th><th>Extreme Parkour</th><th>RENet</th><th>KiVi</th><th>REAL</th></tr></thead>
+              <thead><tr><th scope="col">Condition</th><th>TrustLoco</th><th>w/o VTE</th><th>w/o TCF</th><th>0/1 Switch</th><th>Extreme Parkour</th><th>RENet</th><th>KiVi</th><th>REAL</th></tr></thead>
               <tbody>
                 <tr data-condition="Artifact-1"><th scope="row">Artifact L1</th><td data-mxd="99.4" data-success="87.1">87.1</td><td data-mxd="99.4" data-success="87.1">87.1</td><td data-mxd="95.3" data-success="90.1">90.1</td><td data-mxd="72.9" data-success="45.0">45.0</td><td data-mxd="77.9" data-success="46.3">46.3</td><td data-mxd="92.5" data-success="79.7">79.7</td><td data-mxd="95.0" data-success="81.2">81.2</td><td data-mxd="92.6" data-success="66.3">66.3</td></tr>
                 <tr data-condition="Artifact-2"><th scope="row">Artifact L2</th><td data-mxd="99.3" data-success="87.1">87.1</td><td data-mxd="97.0" data-success="77.9">77.9</td><td data-mxd="86.5" data-success="71.9">71.9</td><td data-mxd="67.3" data-success="38.8">38.8</td><td data-mxd="75.7" data-success="40.0">40.0</td><td data-mxd="91.2" data-success="77.5">77.5</td><td data-mxd="95.5" data-success="83.5">83.5</td><td data-mxd="91.4" data-success="63.7">63.7</td></tr>
@@ -266,11 +263,11 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Bold values mark the highest score in each row, including ties. VTE is the Visual Trust Estimator. TCF is Trust-Conditioned Fusion. The 0/1 switch accepts or rejects the entire depth frame.</p>
+          <p class="table-note">Bold values mark the highest score in each row, including ties. Without VTE, the fusion module receives unmasked depth. Without TCF, a simple MLP replaces the fusion module. The 0/1 Switch uses the largest reconstruction difference observed on clean training depth as a threshold for the entire frame.</p>
         </section>
         <section class="study" id="hardware" aria-labelledby="hardware-name">
           <div class="study-title"><h3 id="hardware-name">Real-world obstacle trials</h3><span>Figure 4</span></div>
-          <p>Each success rate comes from 20 trials on the Unitree Go2-W. The robot climbed a 0.80 m platform in 19 of 20 attempts with the camera covered. It crossed a 0.90 m gap in 17 of 20 attempts with partial occlusion.</p>
+          <p>Each point represents 20 independent trials on the Unitree Go2-W. Under global degradation, the robot climbed the 0.80 m platform with 95% success. Under local degradation, it cleared the 0.90 m gap with 85% success.</p>
           <div class="trial-choice" role="group" aria-label="Hardware obstacle">
             <button type="button" data-trial="platform" aria-pressed="true">Platform height</button>
             <button type="button" data-trial="gap" aria-pressed="false">Gap width</button>
@@ -280,10 +277,10 @@
             <table class="hardware" aria-label="Hardware success rates by platform height">
               <thead><tr><th scope="col">Method or condition</th><th>0.20 m</th><th>0.45 m</th><th>0.60 m</th><th>0.70 m</th><th>0.80 m</th></tr></thead>
               <tbody>
-                <tr><th scope="row">TrustLoco · clear</th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
-                <tr><th scope="row">TrustLoco · partial</th><td>100%</td><td>100%</td><td>95%</td><td>85%</td><td>80%</td></tr>
-                <tr><th scope="row">TrustLoco · full occlusion</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>95%</td></tr>
-                <tr><th scope="row">MLP</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
+                <tr><th scope="row">TrustLoco · clean</th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                <tr><th scope="row">TrustLoco · locally degraded</th><td>100%</td><td>100%</td><td>95%</td><td>85%</td><td>80%</td></tr>
+                <tr><th scope="row">TrustLoco · globally degraded</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>95%</td></tr>
+                <tr><th scope="row">MLP (ours)</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
                 <tr><th scope="row">Robot Parkour Learning</th><td>100%</td><td>100%</td><td>85%</td><td>75%</td><td>25%</td></tr>
                 <tr><th scope="row">Extreme Parkour</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>85%</td></tr>
               </tbody>
@@ -295,16 +292,16 @@
             <table class="hardware" aria-label="Hardware success rates by gap width">
               <thead><tr><th scope="col">Method or condition</th><th>0.50 m</th><th>0.60 m</th><th>0.70 m</th><th>0.80 m</th><th>0.90 m</th></tr></thead>
               <tbody>
-                <tr><th scope="row">TrustLoco · clear</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
-                <tr><th scope="row">TrustLoco · partial</th><td>100%</td><td>100%</td><td>90%</td><td>80%</td><td>85%</td></tr>
-                <tr><th scope="row">MLP</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>85%</td></tr>
+                <tr><th scope="row">TrustLoco · clean</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
+                <tr><th scope="row">TrustLoco · locally degraded</th><td>100%</td><td>100%</td><td>90%</td><td>80%</td><td>85%</td></tr>
+                <tr><th scope="row">MLP (ours)</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>85%</td></tr>
                 <tr><th scope="row">Robot Parkour Learning</th><td>100%</td><td>100%</td><td>25%</td><td>0%</td><td>0%</td></tr>
                 <tr><th scope="row">Extreme Parkour</th><td>100%</td><td>100%</td><td>100%</td><td>85%</td><td>70%</td></tr>
               </tbody>
             </table>
           </div>
           </div>
-          <p class="table-note">Clear, partial and full refer to the camera view. Figure 4 reports full occlusion for platform climbs only.</p>
+          <p class="table-note">Local degradation included foliage occlusion. For global degradation, a box fully enclosed the depth camera. Figure 4 reports globally degraded results only for platform climbs.</p>
         </section>
       </div>
     </section>
