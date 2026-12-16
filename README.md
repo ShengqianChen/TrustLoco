@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.23745"><img src="assets/links/paper.svg" alt="Paper on arXiv" height="40"></a>
   <a href="https://shengqianchen.github.io/TrustLoco/"><img src="assets/links/project.svg" alt="Project page" height="40"></a>
   <a href="#robot-trials"><img src="assets/links/trials.svg" alt="Robot trials" height="40"></a>
   <a href="#quick-start"><img src="assets/links/start.svg" alt="Quick start" height="40"></a>
@@ -95,7 +96,7 @@ python -m trustloco train --out runs/go2w --seed 0
 
 ## Citation
 
-**AAAI 2027 · Main Technical Track** &nbsp;·&nbsp; [BibTeX file](https://shengqianchen.github.io/TrustLoco/trustloco.bib)
+**AAAI 2027 · Main Technical Track** &nbsp;·&nbsp; [arXiv:2612.23745](https://arxiv.org/abs/2612.23745) &nbsp;·&nbsp; [BibTeX file](https://shengqianchen.github.io/TrustLoco/trustloco.bib)
 
 Shengqian Chen<sup>&#42;†</sup>, Zijie Zhao<sup>&#42;</sup>, Jifan Liu<sup>&#42;</sup>, Xiaoxu Wang, En Wang, Zhonghong Ye, Yuanheng Zhu<sup>‡</sup>, Dongbin Zhao<sup>‡</sup>, Guoxiong Wu, Chenfei Wang, Yifei Zhan
 
@@ -107,7 +108,10 @@ Shengqian Chen<sup>&#42;†</sup>, Zijie Zhao<sup>&#42;</sup>, Jifan Liu<sup>&#4
   author    = {Chen, Shengqian and Zhao, Zijie and Liu, Jifan and Wang, Xiaoxu and Wang, En and Ye, Zhonghong and Zhu, Yuanheng and Zhao, Dongbin and Wu, Guoxiong and Wang, Chenfei and Zhan, Yifei},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027},
-  url       = {https://shengqianchen.github.io/TrustLoco/}
+  eprint    = {2612.23745},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url       = {https://arxiv.org/abs/2612.23745}
 }
 ```
 
