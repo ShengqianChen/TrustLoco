@@ -71,7 +71,7 @@ nav { height: 75px }
   align-items: center;
   padding-block: clamp(48px, 5.1vw, 84px) clamp(60px, 6vw, 105px);
 }
-.intro { padding-block: 14px }
+.intro { padding-block: 14px; container-type: inline-size }
 .venue { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--green) }
 .venue span { font-weight: 500; color: var(--muted); margin-left: 11px; padding-left: 13px; border-left: 1px solid #9cae9e }
 h1, h2 { font-family: var(--serif); font-weight: 500 }
@@ -333,6 +333,15 @@ footer .wrap { padding-block: 29px }
   .menu .code-link { min-width: 42px; text-align: right }
   .actions { gap: 5px }
   .training-link span[aria-hidden], .actions .triangle { display: none }
+}
+@container (max-width: 640px) {
+  .actions { gap: 9px }
+  .actions .button { padding-inline: 14px; gap: 7px }
+  .actions .braces { display: none }
+}
+@container (max-width: 524px) {
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .actions .button { padding-inline: 6px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
