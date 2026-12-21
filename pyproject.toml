@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustloco"
+version = "0.1.0"
+description = "Trust-aware depth and proprioception fusion for quadrupedal parkour"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.21", "torch>=2.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+tracking = ["wandb==0.18.7"]
+
+[project.scripts]
+trustloco = "trustloco.__main__:main"
+
+[project.urls]
+Homepage = "https://shengqianchen.github.io/TrustLoco/"
+Repository = "https://github.com/ShengqianChen/TrustLoco"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]
+
+[tool.setuptools.packages.find]
+include = ["trustloco*", "legged_gym*", "rsl_rl*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+legged_gym = ["LICENSE", "licenses/dependencies/*.txt", "resources/robots/go2w_30_unitree/LICENSE", "resources/robots/go2w_30_unitree/urdf/*.urdf"]
+rsl_rl = ["LICENSE", "licenses/dependencies/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py38"

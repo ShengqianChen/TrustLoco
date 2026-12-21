@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1080 253" width="1080" height="253">
+  <title id="title">Simulated course success by depth condition</title>
+  <desc id="desc">From TrustLoco Table 1. TrustLoco (GD) masks all depth patches. Success rates for TrustLoco and TrustLoco (GD) are 98.9% and 0.0% on gaps, 99.4% and 99.3% on steps, and 92.4% and 98.0% on stairs.</desc>
+  <rect width="1080" height="253" rx="14" fill="#151821"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f8f9fc">
+    <text x="32" y="45" font-size="21" font-weight="700" letter-spacing="1.35">COURSE SUCCESS</text>
+    <g font-size="21">
+      <rect x="572" y="29" width="23" height="15" rx="3" fill="#ffdc43"/>
+      <text x="606" y="44">TrustLoco</text>
+      <rect x="774" y="29" width="23" height="15" rx="3" fill="#9fb8da"/>
+      <text x="808" y="44">TrustLoco (GD)</text>
+    </g>
+    <path d="M32 69H1048M360 93V226M720 93V226" stroke="#383e50" stroke-width="1.5"/>
+    <g transform="translate(32,88)">
+      <path d="M0 13h19v17m24 0V13h19" stroke="#f7fbff" stroke-linejoin="round" stroke-width="3" fill="none"/>
+      <path d="M19 13q12-18 24 0" fill="none" stroke="#ffdc43" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="2.3"/>
+      <text x="82" y="28" font-size="27" font-weight="700">Gap</text>
+      <rect y="58" width="201" height="17" rx="3" fill="#333b49"/>
+      <rect y="58" width="198.789" height="17" rx="3" fill="#ffdc43"/>
+      <text x="296" y="75" text-anchor="end" font-size="25" font-weight="bold" fill="#ffdc43">98.9%</text>
+      <rect y="100" width="201" height="17" rx="3" fill="#333b49"/>
+      <text x="296" y="117" text-anchor="end" font-size="25" font-weight="bold" fill="#9fb8da">0.0%</text>
+    </g>
+    <g transform="translate(392,88)">
+      <path d="M0 28h13V11h36v17h13" stroke="#f7fbff" stroke-linejoin="round" stroke-width="3" fill="none"/>
+      <path d="M3 19Q9 0 23 6" fill="none" stroke="#ffdc43" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="2.3"/>
+      <text x="82" y="28" font-size="27" font-weight="700">Step</text>
+      <rect y="58" width="201" height="17" rx="3" fill="#333b49"/>
+      <rect y="58" width="199.794" height="17" rx="3" fill="#ffdc43"/>
+      <text x="296" y="75" text-anchor="end" font-size="25" font-weight="bold" fill="#ffdc43">99.4%</text>
+      <rect y="100" width="201" height="17" rx="3" fill="#333b49"/>
+      <rect y="100" width="199.593" height="17" rx="3" fill="#9fb8da"/>
+      <text x="296" y="117" text-anchor="end" font-size="25" font-weight="bold" fill="#9fb8da">99.3%</text>
+    </g>
+    <g transform="translate(752,88)">
+      <path d="M0 29h14v-8h14v-8h14V5h17" stroke="#f7fbff" stroke-linejoin="round" stroke-width="3" fill="none"/>
+      <path d="M5 19 33 3" fill="none" stroke="#ffdc43" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="2.3"/>
+      <text x="82" y="28" font-size="27" font-weight="700">Staircase</text>
+      <rect y="58" width="201" height="17" rx="3" fill="#333b49"/>
+      <rect y="58" width="185.724" height="17" rx="3" fill="#ffdc43"/>
+      <text x="296" y="75" text-anchor="end" font-size="25" font-weight="bold" fill="#ffdc43">92.4%</text>
+      <rect y="100" width="201" height="17" rx="3" fill="#333b49"/>
+      <rect y="100" width="196.980" height="17" rx="3" fill="#9fb8da"/>
+      <text x="296" y="117" text-anchor="end" font-size="25" font-weight="bold" fill="#9fb8da">98.0%</text>
+    </g>
+  </g>
+</svg>
