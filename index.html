@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustLoco — Quadrupedal Parkour · AAAI 2027</title>
+  <meta name="description" content="TrustLoco combines reliable depth with proprioception for quadrupedal parkour. Explore real-world trials on the Unitree Go2-W and simulation results under corrupted depth.">
+  <meta name="theme-color" content="#f8f9f5">
+  <link rel="canonical" href="https://shengqianchen.github.io/TrustLoco/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TrustLoco · AAAI 2027">
+  <meta property="og:description" content="Robust Quadrupedal Parkour via Trust-Aware Vision-Proprioception Fusion">
+  <meta property="og:image" content="https://shengqianchen.github.io/TrustLoco/media/rock.jpg">
+  <meta property="og:url" content="https://shengqianchen.github.io/TrustLoco/">
+  <meta name="citation_title" content="TrustLoco: Robust Quadrupedal Parkour via Trust-Aware Vision-Proprioception Fusion">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_arxiv_id" content="2612.23745">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.23745">
+  <meta name="citation_author" content="Shengqian Chen">
+  <meta name="citation_author" content="Zijie Zhao">
+  <meta name="citation_author" content="Jifan Liu">
+  <meta name="citation_author" content="Xiaoxu Wang">
+  <meta name="citation_author" content="En Wang">
+  <meta name="citation_author" content="Zhonghong Ye">
+  <meta name="citation_author" content="Yuanheng Zhu">
+  <meta name="citation_author" content="Dongbin Zhao">
+  <meta name="citation_author" content="Guoxiong Wu">
+  <meta name="citation_author" content="Chenfei Wang">
+  <meta name="citation_author" content="Yifei Zhan">
+  <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="site.js?v=4" defer></script>
+  <script src="framework.js?v=2" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TrustLoco</a>
+      <div class="menu">
+        <a href="#trials">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a>
+        <a class="code-link" href="https://github.com/ShengqianChen/TrustLoco" target="_blank" rel="noopener" aria-label="Code on GitHub">Code<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="project">
+      <div class="intro">
+        <p class="venue">AAAI 2027 <span> Main Technical Track</span></p>
+        <h1 id="project">TrustLoco</h1>
+        <p class="paper-title">Robust Quadrupedal Parkour via <span>Trust-Aware</span> <span>Vision-Proprioception</span> Fusion</p>
+        <p class="authors">
+          <span>Shengqian Chen<sup>1,2*†</sup>,</span> <span>Zijie Zhao<sup>2,1*</sup>,</span> <span>Jifan Liu<sup>3*</sup>,</span>
+          <span>Xiaoxu Wang<sup>4</sup>,</span> <span>En Wang<sup>2,1</sup>,</span> <span>Zhonghong Ye<sup>1,2</sup>,</span>
+          <span>Yuanheng Zhu<sup>1,2‡</sup>,</span> <span>Dongbin Zhao<sup>1,2‡</sup>,</span> <span>Guoxiong Wu<sup>3</sup>,</span>
+          <span>Chenfei Wang<sup>3</sup>,</span> <span>Yifei Zhan<sup>3</sup></span>
+        </p>
+        <p class="credits"><span>* Equal contribution</span><span>† Project leader</span><span>‡ Corresponding authors</span></p>
+        <details class="affiliations">
+          <summary>Author affiliations</summary>
+          <ol>
+            <li>SKL-MAIS, Institute of Automation, Chinese Academy of Sciences</li>
+            <li>School of Artificial Intelligence, University of Chinese Academy of Sciences</li>
+            <li>Li Auto Inc.</li>
+            <li>Beijing University of Posts and Telecommunications</li>
+          </ol>
+        </details>
+        <div class="actions">
+          <a class="button primary" href="#trials"><i class="triangle" aria-hidden="true"></i>Watch trials</a>
+          <a class="button secondary" href="https://arxiv.org/abs/2612.23745" target="_blank" rel="noopener">Paper (arXiv)</a>
+          <a class="button secondary training-link" href="https://github.com/ShengqianChen/TrustLoco#quick-start" target="_blank" rel="noopener" aria-label="Training code and quick start on GitHub"><span>Training code</span><span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#citation"><span aria-hidden="true" class="braces">{ }</span> BibTeX</a>
+        </div>
+      </div>
+      <a class="hero-film" href="#trials" id="field-link" aria-label="Play excerpts from the approximately 500 m outdoor deployment">
+        <img src="media/rock.jpg" alt="The Unitree Go2-W pulls its rear wheels up a rock on the outdoor course." width="928" height="676" fetchpriority="high">
+        <span class="film-label"><span class="playicon"><i class="triangle" aria-hidden="true"></i></span>500 m outdoor trial</span>
+      </a>
+    </section>
+    <section id="trials" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Real-world trials</h2>
+          <p>The same policy climbs a 0.80 m platform under clean, locally degraded and globally degraded conditions. It crosses a 0.90 m gap under clean and locally degraded conditions.</p>
+        </div>
+        <div class="screening">
+          <figure class="screen">
+            <video id="player" src="media/clean.mp4" poster="media/clean.jpg" controls playsinline muted preload="none" aria-label="Platform climb and gap jump with clear vision" aria-describedby="demo-caption">
+              <a href="media/clean.mp4">Watch the clear-view trial</a>
+            </video>
+            <figcaption id="demo-caption" aria-live="polite">With a clear view, the Go2-W climbs a 0.80 m platform, twice its standing height, and crosses a 0.90 m gap, twice its body length.</figcaption>
+          </figure>
+          <div class="playlist" aria-label="Trial videos" role="group">
+            <button type="button" data-video="clean" aria-pressed="true">
+              <img src="media/clean.jpg" alt="" width="136" height="77" loading="lazy">
+              <span><strong>Climb and jump</strong><small>Clean</small></span>
+            </button>
+            <button type="button" data-video="partial" aria-pressed="false">
+              <img src="media/partial.jpg" alt="" width="136" height="77" loading="lazy">
+              <span><strong>0.90 m gap</strong><small>Locally degraded</small></span>
+            </button>
+            <button type="button" data-video="platform" aria-pressed="false">
+              <img src="media/platform.jpg" alt="" width="136" height="77" loading="lazy">
+              <span><strong>0.80 m platform</strong><small>Globally degraded</small></span>
+            </button>
+            <button type="button" data-video="stairs" aria-pressed="false">
+              <img src="media/stairs.jpg" alt="" width="136" height="77" loading="lazy">
+              <span><strong>Stair climbing</strong><small>Globally degraded</small></span>
+            </button>
+            <button type="button" data-video="outdoor" aria-pressed="false">
+              <img src="media/outdoor.jpg" alt="" width="136" height="77" loading="lazy">
+              <span><strong>500 m outdoor route</strong><small>Mixed terrain</small></span>
+            </button>
+          </div>
+        </div>
+        <noscript><p>Additional videos: <a href="media/partial.mp4">Gap</a>, <a href="media/platform.mp4">Platform</a>, <a href="media/stairs.mp4">Stairs</a>, <a href="media/outdoor.mp4">Outdoor loop</a>.</p></noscript>
+      </div>
+    </section>
+    <section id="method" class="wrap section">
+      <div class="section-head">
+        <h2>Which depth cues<br>can a robot trust?</h2>
+        <p>Reflections from tile and glass can corrupt parts of a depth frame on stairs. TrustLoco rejects unreliable regions and uses the remaining depth cues to anticipate the terrain.</p>
+      </div>
+      <figure class="architecture" id="framework">
+        <figcaption>
+          <strong>Figure 2 · TrustLoco training and deployment</strong>
+          <a href="media/framework.png" target="_blank" rel="noopener">View full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <div class="diagram-shell">
+          <div class="diagram">
+            <img src="media/framework.png" width="3500" height="1436" loading="lazy" alt="During training, a teacher uses terrain scans to guide the student. On the robot, the student combines trusted depth patches with body motion to control the same actor.">
+            <div class="diagram-map" role="group" aria-label="Framework components" aria-describedby="diagram-hint"></div>
+            <div class="spotlight" aria-hidden="true" hidden></div>
+          </div>
+          <div class="diagram-controls" hidden>
+            <div id="diagram-hint">
+              <span class="pointer-hint">Hover over a component to explore. Click to pin.</span>
+              <span class="tap-hint">Tap a component or choose one below.</span>
+            </div>
+            <div class="component-picker">
+              <button type="button" aria-label="Previous component" data-step="-1">←</button>
+              <select aria-label="Choose a framework component">
+                <option value="">Explore components</option>
+              </select>
+              <button type="button" aria-label="Next component" data-step="1">→</button>
+            </div>
+          </div>
+          <div class="component-info" hidden>
+            <div id="component-description" aria-live="polite" aria-atomic="true">
+              <p class="component-stage"></p>
+              <h3></h3>
+              <p class="component-copy"></p>
+            </div>
+            <button type="button" class="dismiss" aria-label="Close component details" hidden>×</button>
+          </div>
+        </div>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img src="media/stair-mask.jpg" alt="Red patches mark rejected depth regions during stair climbing." loading="lazy" width="1320" height="746">
+          <figcaption><strong>Partial depth loss</strong>VTE rejects the regions marked in red and retains the other depth cues.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/full-mask.jpg" alt="All depth patches appear red as the robot climbs with a covered camera." loading="lazy" width="1320" height="742">
+          <figcaption><strong>Full camera occlusion</strong>When VTE rejects all visual input, the same policy relies on proprioception.</figcaption>
+        </figure>
+      </div>
+      <div class="process">
+        <div><h3>Visual trust estimation</h3><p>VTE compares each patch with clean features from the same image position. An autoencoder checks the whole frame using reconstruction and gradient errors.</p></div>
+        <div><h3>Trust-conditioned fusion</h3><p>TCF uses attention to combine trusted depth patches with proprioceptive history. If no patch is trusted, attention uses only proprioceptive features.</p></div>
+        <div><h3>Teacher–student training</h3><p>In SC-TS, the student learns in every simulated environment. The shared actor gradually shifts from teacher features to student features, and the scan encoder is then frozen.</p></div>
+      </div>
+    </section>
+    <section id="results" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Experimental results</h2>
+          <p>In simulation, masking all depth patches reduced gap success from 98.9% to 0.0%. The same policy achieved 99.3% success on steps and 98.0% on staircases with all depth patches masked.</p>
+        </div>
+        <div class="result-links" aria-label="Jump to results">
+          <a href="#courses">Obstacle courses</a>
+          <a href="#corruption">Depth corruption</a>
+          <a href="#hardware">Hardware trials</a>
+        </div>
+        <section class="study" id="courses" aria-labelledby="courses-name">
+          <div class="study-title"><h3 id="courses-name">Progressive obstacle courses</h3><span>Table 1</span></div>
+          <p>Each course contains ten obstacles of the same type in order of increasing difficulty. The paper reports 512 rollouts per terrain type at a forward command of 1 m/s.</p>
+          <p class="metric-key">MXD is mean X-displacement, the normalized forward distance. Success is the course completion rate. Both are percentages.</p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Progressive obstacle courses in simulation, MXD and success in percent">
+            <table class="courses" aria-label="Progressive obstacle courses in simulation, MXD and success in percent">
+              <thead>
+                <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Gap</th><th colspan="2" scope="colgroup">Step</th><th colspan="2" scope="colgroup">Staircase</th></tr>
+                <tr><th>MXD</th><th>Success</th><th>MXD</th><th>Success</th><th>MXD</th><th>Success</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">TrustLoco</th><td><strong>99.8 ± 3.1</strong></td><td><u>98.9</u></td><td><u>99.7 ± 1.5</u></td><td><u>99.4</u></td><td><u>99.5 ± 1.9</u></td><td>92.4</td></tr>
+                <tr><th scope="row">Oracle</th><td><strong>99.8 ± 1.1</strong></td><td><strong>99.6</strong></td><td><strong>99.9 ± 0.7</strong></td><td><strong>99.8</strong></td><td><strong>99.9 ± 1.4</strong></td><td><strong>99.9</strong></td></tr>
+                <tr><th scope="row">CTS</th><td>86.3 ± 17.5</td><td>89.8</td><td>99.3 ± 2.3</td><td>94.9</td><td>86.2 ± 12.8</td><td>72.4</td></tr>
+                <tr><th scope="row">Extreme Parkour</th><td><u>94.0 ± 23.9</u></td><td>90.5</td><td>90.4 ± 11.6</td><td>94.5</td><td>86.5 ± 10.5</td><td>22.4</td></tr>
+                <tr><th scope="row">TrustLoco (GD)</th><td>12.4 ± 0.0</td><td>0.0</td><td>99.4 ± 7.6</td><td>99.3</td><td>98.4 ± 1.6</td><td><u>98.0</u></td></tr>
+                <tr><th scope="row">DreamWaQ</th><td>12.4 ± 0.0</td><td>0.0</td><td>33.5 ± 13.1</td><td>0.0</td><td>88.1 ± 32.4</td><td>88.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Oracle uses privileged teacher features. TrustLoco (GD) masks every depth patch. DreamWaQ uses proprioception alone. Bold and underlined values mark the best and second-best results for each metric.</p>
+        </section>
+        <section class="study" id="corruption" aria-labelledby="corruption-name">
+          <div class="study-title"><h3 id="corruption-name">Simulated depth corruption</h3><span>Table 2</span></div>
+          <p>Artifact, Sky and Gaussian are individual depth corruptions. Combined applies all three together with Contour and Blur. Table 2 reports three severity levels for each condition.</p>
+          <div class="bench">
+            <div class="settings">
+              <h4>Depth corruption</h4>
+              <div class="noise" role="group" aria-label="Depth corruption">
+                <button type="button" aria-pressed="false" data-noise="Artifact"><i></i>Artifact</button>
+                <button type="button" aria-pressed="false" data-noise="Sky"><i></i>Sky</button>
+                <button type="button" aria-pressed="false" data-noise="Gaussian"><i></i>Gaussian</button>
+                <button type="button" aria-pressed="true" data-noise="Combined"><i></i>Combined</button>
+              </div>
+              <div class="severity">
+                <h4>Severity</h4>
+                <div role="group" aria-label="Severity">
+                  <button data-level="0" aria-pressed="false">L1</button><button data-level="1" aria-pressed="false">L2</button><button data-level="2" aria-pressed="true">L3</button>
+                </div>
+              </div>
+              <div class="severity">
+                <h4>Metric</h4>
+                <div role="group" aria-label="Comparison metric">
+                  <button type="button" data-metric="success" aria-pressed="true">Success</button>
+                  <button type="button" data-metric="mxd" aria-pressed="false">MXD</button>
+                </div>
+              </div>
+            </div>
+            <div class="graph" role="region" aria-label="Selected simulation results" aria-live="polite" aria-atomic="true">
+              <h4><span id="graph-metric">Success rate</span><span id="condition">Combined · L3</span></h4>
+              <dl>
+              <div><dt>TrustLoco</dt><dd><span style="--value:66.5%"></span><strong>66.5%</strong></dd></div>
+              <div><dt>Without VTE</dt><dd><span style="--value:43.8%"></span><strong>43.8%</strong></dd></div>
+              <div><dt>Without TCF</dt><dd><span style="--value:59.4%"></span><strong>59.4%</strong></dd></div>
+              <div><dt>0/1 Switch</dt><dd><span style="--value:29.0%"></span><strong>29.0%</strong></dd></div>
+              <div><dt>Extreme Parkour</dt><dd><span style="--value:3.3%"></span><strong>3.3%</strong></dd></div>
+              <div><dt>RENet</dt><dd><span style="--value:33.8%"></span><strong>33.8%</strong></dd></div>
+              <div><dt>KiVi</dt><dd><span style="--value:49.6%"></span><strong>49.6%</strong></dd></div>
+              <div><dt>REAL</dt><dd><span style="--value:41.1%"></span><strong>41.1%</strong></dd></div>
+              </dl>
+            </div>
+          </div>
+          <h4 id="matrix-heading">Success rate across all conditions (%)</h4>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="All simulated depth corruptions, values in percent">
+            <table class="corruptions" aria-label="All simulated depth corruptions, values in percent">
+              <thead><tr><th scope="col">Condition</th><th>TrustLoco</th><th>w/o VTE</th><th>w/o TCF</th><th>0/1 Switch</th><th>Extreme Parkour</th><th>RENet</th><th>KiVi</th><th>REAL</th></tr></thead>
+              <tbody>
+                <tr data-condition="Artifact-1"><th scope="row">Artifact L1</th><td data-mxd="99.4" data-success="87.1">87.1</td><td data-mxd="99.4" data-success="87.1">87.1</td><td data-mxd="95.3" data-success="90.1">90.1</td><td data-mxd="72.9" data-success="45.0">45.0</td><td data-mxd="77.9" data-success="46.3">46.3</td><td data-mxd="92.5" data-success="79.7">79.7</td><td data-mxd="95.0" data-success="81.2">81.2</td><td data-mxd="92.6" data-success="66.3">66.3</td></tr>
+                <tr data-condition="Artifact-2"><th scope="row">Artifact L2</th><td data-mxd="99.3" data-success="87.1">87.1</td><td data-mxd="97.0" data-success="77.9">77.9</td><td data-mxd="86.5" data-success="71.9">71.9</td><td data-mxd="67.3" data-success="38.8">38.8</td><td data-mxd="75.7" data-success="40.0">40.0</td><td data-mxd="91.2" data-success="77.5">77.5</td><td data-mxd="95.5" data-success="83.5">83.5</td><td data-mxd="91.4" data-success="63.7">63.7</td></tr>
+                <tr data-condition="Artifact-3"><th scope="row">Artifact L3</th><td data-mxd="98.3" data-success="85.5">85.5</td><td data-mxd="92.1" data-success="58.6">58.6</td><td data-mxd="82.0" data-success="66.3">66.3</td><td data-mxd="58.4" data-success="34.3">34.3</td><td data-mxd="69.6" data-success="28.7">28.7</td><td data-mxd="87.8" data-success="65.6">65.6</td><td data-mxd="91.2" data-success="59.6">59.6</td><td data-mxd="90.8" data-success="58.6">58.6</td></tr>
+                <tr data-condition="Sky-1"><th scope="row">Sky L1</th><td data-mxd="99.5" data-success="93.2">93.2</td><td data-mxd="99.4" data-success="84.2">84.2</td><td data-mxd="96.4" data-success="87.5">87.5</td><td data-mxd="83.1" data-success="62.6">62.6</td><td data-mxd="76.0" data-success="43.1">43.1</td><td data-mxd="92.6" data-success="79.7">79.7</td><td data-mxd="95.0" data-success="81.1">81.1</td><td data-mxd="92.1" data-success="64.6">64.6</td></tr>
+                <tr data-condition="Sky-2"><th scope="row">Sky L2</th><td data-mxd="99.2" data-success="88.9">88.9</td><td data-mxd="99.3" data-success="83.0">83.0</td><td data-mxd="94.8" data-success="86.2">86.2</td><td data-mxd="75.4" data-success="56.5">56.5</td><td data-mxd="77.2" data-success="44.7">44.7</td><td data-mxd="92.7" data-success="80.9">80.9</td><td data-mxd="94.6" data-success="80.9">80.9</td><td data-mxd="92.2" data-success="65.5">65.5</td></tr>
+                <tr data-condition="Sky-3"><th scope="row">Sky L3</th><td data-mxd="99.7" data-success="96.9">96.9</td><td data-mxd="98.4" data-success="82.5">82.5</td><td data-mxd="90.5" data-success="71.9">71.9</td><td data-mxd="61.3" data-success="40.5">40.5</td><td data-mxd="69.2" data-success="39.4">39.4</td><td data-mxd="90.1" data-success="75.7">75.7</td><td data-mxd="94.5" data-success="79.8">79.8</td><td data-mxd="92.5" data-success="67.6">67.6</td></tr>
+                <tr data-condition="Gaussian-1"><th scope="row">Gaussian L1</th><td data-mxd="99.1" data-success="94.0">94.0</td><td data-mxd="99.1" data-success="78.7">78.7</td><td data-mxd="97.3" data-success="83.6">83.6</td><td data-mxd="96.5" data-success="67.8">67.8</td><td data-mxd="71.1" data-success="41.0">41.0</td><td data-mxd="91.7" data-success="78.3">78.3</td><td data-mxd="96.0" data-success="84.0">84.0</td><td data-mxd="91.8" data-success="64.8">64.8</td></tr>
+                <tr data-condition="Gaussian-2"><th scope="row">Gaussian L2</th><td data-mxd="98.3" data-success="92.0">92.0</td><td data-mxd="98.0" data-success="72.9">72.9</td><td data-mxd="95.9" data-success="66.6">66.6</td><td data-mxd="60.7" data-success="30.2">30.2</td><td data-mxd="63.2" data-success="26.5">26.5</td><td data-mxd="92.6" data-success="80.5">80.5</td><td data-mxd="95.4" data-success="82.7">82.7</td><td data-mxd="91.4" data-success="63.9">63.9</td></tr>
+                <tr data-condition="Gaussian-3"><th scope="row">Gaussian L3</th><td data-mxd="93.8" data-success="77.6">77.6</td><td data-mxd="89.3" data-success="60.4">60.4</td><td data-mxd="93.4" data-success="63.5">63.5</td><td data-mxd="56.8" data-success="28.4">28.4</td><td data-mxd="50.6" data-success="0.2">0.2</td><td data-mxd="91.7" data-success="68.5">68.5</td><td data-mxd="92.3" data-success="54.7">54.7</td><td data-mxd="91.6" data-success="62.6">62.6</td></tr>
+                <tr data-condition="Combined-1"><th scope="row">Combined L1</th><td data-mxd="98.6" data-success="87.9">87.9</td><td data-mxd="97.7" data-success="73.1">73.1</td><td data-mxd="93.8" data-success="82.3">82.3</td><td data-mxd="58.5" data-success="33.7">33.7</td><td data-mxd="59.4" data-success="20.9">20.9</td><td data-mxd="89.1" data-success="71.2">71.2</td><td data-mxd="94.0" data-success="81.9">81.9</td><td data-mxd="91.9" data-success="62.2">62.2</td></tr>
+                <tr data-condition="Combined-2"><th scope="row">Combined L2</th><td data-mxd="90.6" data-success="72.7">72.7</td><td data-mxd="90.3" data-success="52.9">52.9</td><td data-mxd="87.6" data-success="72.1">72.1</td><td data-mxd="58.2" data-success="34.3">34.3</td><td data-mxd="55.4" data-success="10.6">10.6</td><td data-mxd="84.5" data-success="54.2">54.2</td><td data-mxd="89.6" data-success="53.5">53.5</td><td data-mxd="80.0" data-success="44.0">44.0</td></tr>
+                <tr data-condition="Combined-3"><th scope="row">Combined L3</th><td data-mxd="74.9" data-success="66.5">66.5</td><td data-mxd="74.1" data-success="43.8">43.8</td><td data-mxd="74.6" data-success="59.4">59.4</td><td data-mxd="57.6" data-success="29.0">29.0</td><td data-mxd="50.8" data-success="3.3">3.3</td><td data-mxd="61.2" data-success="33.8">33.8</td><td data-mxd="66.8" data-success="49.6">49.6</td><td data-mxd="66.7" data-success="41.1">41.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Bold values mark the highest score in each row, including ties. Without VTE, the fusion module receives unmasked depth. Without TCF, a simple MLP replaces the fusion module. The 0/1 Switch uses the largest reconstruction difference observed on clean training depth as a threshold for the entire frame.</p>
+        </section>
+        <section class="study" id="hardware" aria-labelledby="hardware-name">
+          <div class="study-title"><h3 id="hardware-name">Real-world obstacle trials</h3><span>Figure 4</span></div>
+          <p>Each point represents 20 independent trials on the Unitree Go2-W. Under global degradation, the robot climbed the 0.80 m platform with 95% success. Under local degradation, it cleared the 0.90 m gap with 85% success.</p>
+          <div class="trial-choice" role="group" aria-label="Hardware obstacle">
+            <button type="button" data-trial="platform" aria-pressed="true">Platform height</button>
+            <button type="button" data-trial="gap" aria-pressed="false">Gap width</button>
+          </div>
+          <div id="platform-results">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Hardware success rates by platform height">
+            <table class="hardware" aria-label="Hardware success rates by platform height">
+              <thead><tr><th scope="col">Method or condition</th><th>0.20 m</th><th>0.45 m</th><th>0.60 m</th><th>0.70 m</th><th>0.80 m</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">TrustLoco · clean</th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                <tr><th scope="row">TrustLoco · locally degraded</th><td>100%</td><td>100%</td><td>95%</td><td>85%</td><td>80%</td></tr>
+                <tr><th scope="row">TrustLoco · globally degraded</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>95%</td></tr>
+                <tr><th scope="row">MLP (ours)</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
+                <tr><th scope="row">Robot Parkour Learning</th><td>100%</td><td>100%</td><td>85%</td><td>75%</td><td>25%</td></tr>
+                <tr><th scope="row">Extreme Parkour</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>85%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div id="gap-results">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Hardware success rates by gap width">
+            <table class="hardware" aria-label="Hardware success rates by gap width">
+              <thead><tr><th scope="col">Method or condition</th><th>0.50 m</th><th>0.60 m</th><th>0.70 m</th><th>0.80 m</th><th>0.90 m</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">TrustLoco · clean</th><td>100%</td><td>100%</td><td>100%</td><td>95%</td><td>90%</td></tr>
+                <tr><th scope="row">TrustLoco · locally degraded</th><td>100%</td><td>100%</td><td>90%</td><td>80%</td><td>85%</td></tr>
+                <tr><th scope="row">MLP (ours)</th><td>100%</td><td>100%</td><td>100%</td><td>90%</td><td>85%</td></tr>
+                <tr><th scope="row">Robot Parkour Learning</th><td>100%</td><td>100%</td><td>25%</td><td>0%</td><td>0%</td></tr>
+                <tr><th scope="row">Extreme Parkour</th><td>100%</td><td>100%</td><td>100%</td><td>85%</td><td>70%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <p class="table-note">Local degradation included foliage occlusion. For global degradation, a box fully enclosed the depth camera. Figure 4 reports globally degraded results only for platform climbs.</p>
+        </section>
+      </div>
+    </section>
+    <section id="citation" class="wrap section">
+      <div class="cite-heading"><h2>Cite TrustLoco</h2><div><button type="button" id="copy">Copy BibTeX</button><a href="trustloco.bib" download>Download .bib</a></div></div>
+      <pre><code id="bib">@inproceedings{chen2027trustloco,
+  title     = {{TrustLoco}: Robust Quadrupedal Parkour via Trust-Aware Vision-Proprioception Fusion},
+  author    = {Chen, Shengqian and Zhao, Zijie and Liu, Jifan and Wang, Xiaoxu and Wang, En and Ye, Zhonghong and Zhu, Yuanheng and Zhao, Dongbin and Wu, Guoxiong and Wang, Chenfei and Zhan, Yifei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  eprint    = {2612.23745},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url       = {https://arxiv.org/abs/2612.23745}
+}</code></pre>
+      <p role="status" id="copy-status"></p>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>TrustLoco, AAAI 2027</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
