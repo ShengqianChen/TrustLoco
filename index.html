@@ -30,8 +30,8 @@
   <meta name="citation_author" content="Yifei Zhan">
   <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=5" defer></script>
   <script src="framework.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -40,7 +40,7 @@
     <nav class="wrap" aria-label="Main">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TrustLoco</a>
       <div class="menu">
-        <a href="#trials">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a>
+        <a href="#video">Video</a><a href="#trials">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a>
         <a class="code-link" href="https://github.com/ShengqianChen/TrustLoco" target="_blank" rel="noopener" aria-label="Code on GitHub">Code<span aria-hidden="true"> ↗</span></a>
       </div>
     </nav>
@@ -68,7 +68,7 @@
           </ol>
         </details>
         <div class="actions">
-          <a class="button primary" href="#trials"><i class="triangle" aria-hidden="true"></i>Watch trials</a>
+          <a class="button primary" href="#video" id="watch-video"><i class="triangle" aria-hidden="true"></i>Full video</a>
           <a class="button secondary" href="https://arxiv.org/abs/2612.23745" target="_blank" rel="noopener">Paper (arXiv)</a>
           <a class="button secondary training-link" href="https://github.com/ShengqianChen/TrustLoco#quick-start" target="_blank" rel="noopener" aria-label="Training code and quick start on GitHub"><span>Training code</span><span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="#citation"><span aria-hidden="true" class="braces">{ }</span> BibTeX</a>
@@ -78,6 +78,28 @@
         <img src="media/rock.jpg" alt="The Unitree Go2-W pulls its rear wheels up a rock on the outdoor course." width="928" height="676" fetchpriority="high">
         <span class="film-label"><span class="playicon"><i class="triangle" aria-hidden="true"></i></span>500 m outdoor trial</span>
       </a>
+    </section>
+    <section id="video" class="wrap section screening overview" aria-labelledby="video-heading">
+      <div class="overview-heading">
+        <h2 id="video-heading">Project video</h2>
+        <p id="video-language">07:42 · Mandarin audio · Chinese subtitles</p>
+      </div>
+      <div class="screen">
+        <video id="overview-player" src="media/trustloco-overview.mp4" poster="media/trustloco-overview.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="TrustLoco project video" aria-describedby="video-language">
+          <a href="media/trustloco-overview.mp4">Watch the full project video</a>
+        </video>
+        <button class="start-film" type="button" hidden aria-label="Play full video" aria-controls="overview-player">
+          <span class="playicon" aria-hidden="true"><i class="triangle"></i></span>
+        </button>
+      </div>
+      <div class="chapters" role="group" aria-label="Video chapters">
+        <a href="media/trustloco-overview.mp4#t=0"><span>00:00</span>When vision fails</a>
+        <a href="media/trustloco-overview.mp4#t=62"><span>01:02</span>Training the policy</a>
+        <a href="media/trustloco-overview.mp4#t=99"><span>01:39</span>Which depth patches to trust</a>
+        <a href="media/trustloco-overview.mp4#t=159"><span>02:39</span>Platform climbs and gap jumps</a>
+        <a href="media/trustloco-overview.mp4#t=241"><span>04:01</span>Stair climbing</a>
+        <a href="media/trustloco-overview.mp4#t=316"><span>05:16</span>500 m outdoor route</a>
+      </div>
     </section>
     <section id="trials" class="band">
       <div class="wrap">

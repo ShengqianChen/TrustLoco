@@ -1,4 +1,44 @@
 const player = document.getElementById('player');
+const overview = document.getElementById('overview-player');
+const startFilm = document.querySelector('.start-film');
+const chapters = [...document.querySelectorAll('.chapters a')];
+const starts = chapters.map(link => Number(link.hash.slice(3)));
+
+function playOverview() {
+  overview.controls = true;
+  if (document.activeElement === startFilm) overview.focus({ preventScroll: true });
+  startFilm.hidden = true;
+  overview.play().catch(() => {
+    // Keep native playback controls available if the browser blocks play().
+  });
+}
+
+overview.controls = false;
+startFilm.hidden = false;
+startFilm.addEventListener('click', playOverview);
+document.getElementById('watch-video').addEventListener('click', playOverview);
+chapters.forEach((link, index) => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    overview.currentTime = starts[index];
+    playOverview();
+    overview.scrollIntoView({ block: 'nearest' });
+  });
+});
+overview.addEventListener('timeupdate', () => {
+  const time = overview.currentTime;
+  chapters.forEach((link, i) => {
+    if (time >= starts[i] && time < (starts[i + 1] ?? Infinity)) {
+      link.setAttribute('aria-current', 'time');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+});
+overview.addEventListener('play', () => player.pause());
+player.addEventListener('play', () => overview.pause());
+
 const playlist = document.querySelector('.playlist');
 const captions = {
   clean: document.getElementById('demo-caption').textContent,
@@ -36,7 +76,6 @@ playlist.addEventListener('click', event => {
   if (button) playTrial(button.dataset.video);
 });
 document.getElementById('field-link').addEventListener('click', () => playTrial('outdoor'));
-document.querySelector('.actions .primary').addEventListener('click', () => playTrial('clean'));
 const visibility = new IntersectionObserver(entries => {
   if (!entries[0].isIntersecting && !player.paused && player.currentTime > 1) player.pause();
 });
